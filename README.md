@@ -1,4 +1,4 @@
-# CSM Team Rostelekom (rostelekom frontend)
+# CSM Team Rostelekom (rostelekom-frontend)
 
 Frontend for Rostelekom
 
