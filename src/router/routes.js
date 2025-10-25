@@ -1,13 +1,13 @@
 const routes = [
   {
-    path: '/main',
+    path: '/example',
     component: () => import('layouts/MainLayout.vue'),
     children: [{ path: '', component: () => import('pages/IndexPage.vue') }],
   },
 
   {
     path: '/',
-    component: () => import('layouts/EmptyLayout.vue'), // ← обёртка с QLayout
+    component: () => import('layouts/EmptyLayout.vue'), 
     children: [
       { path: '', component: () => import('pages/AuthPage.vue') }
     ]
@@ -15,9 +15,33 @@ const routes = [
 
   {
     path: '/registration',
-    component: () => import('layouts/EmptyLayout.vue'), // ← обёртка с QLayout
+    component: () => import('layouts/EmptyLayout.vue'),
     children: [
       { path: '', component: () => import('pages/RegPage.vue') }
+    ]
+  },
+
+  {
+    path: '/main',
+    component: () => import('layouts/EmptyLayout.vue'), 
+    children: [
+      { path: '', component: () => import('pages/MainPage.vue') }
+    ]
+  },
+
+  {
+    path: '/adminPanel',
+    component: () => import('layouts/EmptyLayout.vue'), 
+    children: [
+      { path: '', component: () => import('pages/AdminPanel.vue') }
+    ]
+  },
+
+  {
+    path: '/users',
+    component: () => import('layouts/EmptyLayout.vue'), 
+    children: [
+      { path: '', component: () => import('pages/UsersPage.vue') }
     ]
   },
 
