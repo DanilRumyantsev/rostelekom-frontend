@@ -14,27 +14,29 @@
 
         <!-- Поле Логин -->
         <div class="input-wrapper">
-          <div v-if="loginError" class="error-message">{{ loginError }}</div>
+          <div v-if="loginTouched && loginError" class="error-message">{{ loginError }}</div>
           <q-input
             v-model="login"
             outlined
             placeholder="Логин"
             dense
-            :error="!!loginError"
+            :error="!!(loginTouched && loginError)"
+            @focus="loginTouched = true"
             class="input-field"
           />
         </div>
 
         <!-- Поле Пароль -->
         <div class="input-wrapper">
-          <div v-if="passwordError" class="error-message">{{ passwordError }}</div>
+          <div v-if="passwordTouched && passwordError" class="error-message">{{ passwordError }}</div>
           <q-input
             v-model="password"
             type="password"
             outlined
             placeholder="Пароль"
             dense
-            :error="!!passwordError"
+            :error="!!(passwordTouched && passwordError)"
+            @focus="passwordTouched = true"
             class="input-field"
           />
         </div>
@@ -66,12 +68,14 @@
 
 <script setup>
 import { ref, computed } from 'vue'
-// import { useRouter } from 'vue-router'
+import { useRouter } from 'vue-router'
 
-// const router = useRouter()
+const router = useRouter()
 
 const login = ref('')
 const password = ref('')
+const loginTouched = ref(false)
+const passwordTouched = ref(false)
 
 const loginError = computed(() => {
   if (!login.value) return 'Логин обязателен'
@@ -86,16 +90,19 @@ const passwordError = computed(() => {
 })
 
 const handleLogin = () => {
-  // Ошибки появятся автоматически благодаря v-if
+  // При нажатии "Войти" помечаем поля как тронутые, чтобы показать ошибки
+  loginTouched.value = true
+  passwordTouched.value = true
+
   if (loginError.value || passwordError.value) {
     return
   }
   console.log('Успешный вход!', { login: login.value, password: password.value })
 }
 
-// const handleRegister = () => {
-//   router.push('/registration')
-// }
+const handleRegister = () => {
+  router.push('/registration')
+}
 </script>
 
 <style scoped>
