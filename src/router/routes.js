@@ -1,12 +1,12 @@
 const routes = [
   {
-    path: '/',
+    path: '/main',
     component: () => import('layouts/MainLayout.vue'),
     children: [{ path: '', component: () => import('pages/IndexPage.vue') }],
   },
 
   {
-    path: '/login',
+    path: '/',
     component: () => import('layouts/EmptyLayout.vue'), // ← обёртка с QLayout
     children: [
       { path: '', component: () => import('pages/AuthPage.vue') }
