@@ -1,119 +1,121 @@
 <template>
-  <div class="auth-container">
-    <div class="auth-content">
-      <div class="logo-wrapper">
-        <img
-          alt="Rostelecom logo"
-          src="~assets/rt-logo-3.svg"
-          class="logo"
-        />
-      </div>
+  <q-page class="flex flex-center">
+    <q-card flat class="auth-card q-pa-lg" style="width: 100%; max-width: 630px;">
+      <q-card-section horizontal class="q-gutter-x-lg">
+        <!-- Логотип -->
+        <div class="col-auto flex items-center">
+          <img
+            alt="Rostelecom logo"
+            src="~assets/rt-logo-3.svg"
+            style="width: 200px; height: 200px;"
+          />
+        </div>
 
-      <div class="form-wrapper">
-        <div class="welcome-title">Регистрация</div>
+        <!-- Форма -->
+        <q-card-section class="col q-pt-none">
+          <div class="text-h5 q-mb-md">Регистрация</div>
 
-        <!-- Поле Почта -->
-        <div class="input-wrapper">
-          <div v-if="emailTouched && emailError" class="error-message">{{ emailError }}</div>
+          <!-- Почта -->
           <q-input
             v-model="email"
             outlined
-            placeholder="Почта"
             dense
+            label="Почта"
             :error="!!(emailTouched && emailError)"
+            :error-message="emailTouched ? emailError : ''"
             @focus="emailTouched = true"
-            class="input-field"
+            class="q-mb-md"
           />
-        </div>
 
-        <!-- Поле Логин -->
-        <div class="input-wrapper">
-          <div v-if="loginTouched && loginError" class="error-message">{{ loginError }}</div>
+          <!-- Логин -->
           <q-input
             v-model="login"
             outlined
-            placeholder="Логин"
             dense
+            label="Логин"
             :error="!!(loginTouched && loginError)"
+            :error-message="loginTouched ? loginError : ''"
             @focus="loginTouched = true"
-            class="input-field"
+            class="q-mb-md"
           />
-        </div>
 
-        <!-- Поле Пароль -->
-        <div class="input-wrapper">
-          <div v-if="passwordTouched && passwordError" class="error-message">{{ passwordError }}</div>
+          <!-- Пароль -->
           <q-input
             v-model="password"
             type="password"
             outlined
-            placeholder="Пароль"
             dense
+            label="Пароль"
             :error="!!(passwordTouched && passwordError)"
+            :error-message="passwordTouched ? passwordError : ''"
             @focus="passwordTouched = true"
-            class="input-field"
+            class="q-mb-md"
           />
-        </div>
 
-        <!-- Поле Подтверждение пароля -->
-        <div class="input-wrapper">
-          <div v-if="confirmPasswordTouched && confirmPasswordError" class="error-message">{{ confirmPasswordError }}</div>
+          <!-- Подтверждение пароля -->
           <q-input
             v-model="confirmPassword"
             type="password"
             outlined
-            placeholder="Подтверждение пароля"
             dense
+            label="Подтверждение пароля"
             :error="!!(confirmPasswordTouched && confirmPasswordError)"
+            :error-message="confirmPasswordTouched ? confirmPasswordError : ''"
             @focus="confirmPasswordTouched = true"
-            class="input-field"
+            class="q-mb-md"
           />
-        </div>
 
-        <!-- Чекбоксы -->
-        <div class="checkboxes-row q-mt-md">
-          <q-checkbox
-            v-model="agreePrivacy"
-            color="primary"
-            label="Согласие с политикой конфиденциальности"
-            @update:model-value="validateCheckboxes"
-          />
-          <q-checkbox
-            v-model="agreePersonalData"
-            color="primary"
-            label="Согласие с политикой персональных данных"
-            @update:model-value="validateCheckboxes"
-          />
-        </div>
+          <!-- Чекбоксы -->
+          <div class="q-mb-md">
+            <q-checkbox
+              v-model="agreePrivacy"
+              label="Согласие с политикой конфиденциальности"
+              @update:model-value="validateCheckboxes"
+              class="q-mb-sm"
+            />
+            <q-checkbox
+              v-model="agreePersonalData"
+              label="Согласие с политикой персональных данных"
+              @update:model-value="validateCheckboxes"
+            />
+            <div v-if="checkboxesError" class="text-negative text-caption q-mt-xs">
+              {{ checkboxesError }}
+            </div>
+          </div>
 
-        <!-- Кнопки -->
-        <div class="buttons-row">
-          <!-- Кнопка Регистрация -->
-          <q-btn
-            unelevated
-            @click="handleRegister"
-            style="background: #7700FF; color: white;"
-            class="btn-register"
-          >
-            Регистрация <q-icon name="chevron_right" class="q-ml-xs" />
-          </q-btn>
+          <!-- Кнопки -->
+          <div class="row q-gutter-x-sm full-width">
+            <q-btn
+              unelevated
+              class="col"
+              :style="{ backgroundColor: '#7700FF' }"
+              text-color="white"
+              @click="handleRegister"
+            >
+              Регистрация
+              <q-icon name="chevron_right" class="q-ml-xs" />
+            </q-btn>
 
-          <!-- Кнопка Войти -->
-          <q-btn
-            outline
-            @click="handleLogin"
-            style="border-color: #7700FF; color: #7700FF;"
-            class="btn-login"
-          >
-            Войти
-          </q-btn>
-        </div>
-      </div>
-    </div>
-  </div>
+            <q-btn
+              outline
+              class="col"
+              :style="{
+                border: '1px solid #7700FF',
+                color: '#7700FF'
+              }"
+              @click="handleLogin"
+            >
+              Войти
+            </q-btn>
+          </div>
+        </q-card-section>
+      </q-card-section>
+    </q-card>
+  </q-page>
 </template>
 
 <script setup>
+import { axios } from 'src/boot/axios'
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 
@@ -169,17 +171,13 @@ const validateCheckboxes = () => {
   }
 }
 
-const handleRegister = () => {
-  // Помечаем все поля как тронутые
+const handleRegister = async () => {
   emailTouched.value = true
   loginTouched.value = true
   passwordTouched.value = true
   confirmPasswordTouched.value = true
-
-  // Проверяем чекбоксы
   validateCheckboxes()
 
-  // Если есть ошибки — выходим
   if (
     emailError.value ||
     loginError.value ||
@@ -190,15 +188,19 @@ const handleRegister = () => {
     return
   }
 
-  console.log('Успешная регистрация!', {
-    email: email.value,
-    login: login.value,
-    password: password.value,
-    confirmPassword: confirmPassword.value,
-    agreePrivacy: agreePrivacy.value,
-    agreePersonalData: agreePersonalData.value
-  })
-
+  try {
+    await axios.get('/sanctum/csrf-cookie')
+    await axios.post('/register', {
+      email: email.value,
+      login: login.value,
+      password: password.value,
+      password_confirmation: confirmPassword.value
+    })
+    console.log('Регистрация успешна!')
+    router.push('/')
+  } catch (error) {
+    console.error('Ошибка регистрации:', error.response?.data)
+  }
 }
 
 const handleLogin = () => {
@@ -207,78 +209,7 @@ const handleLogin = () => {
 </script>
 
 <style scoped>
-.auth-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100%;
-  width: 630px;
-}
-
-.auth-content {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  width: 630px;
-  padding: 1.5rem;
-}
-
-.logo-wrapper { flex: 0 0 auto; }
-.logo { width: 200px; height: 200px; display: block; }
-
-.form-wrapper { flex: 1; }
-
-.welcome-title {
-  font-size: 28px;
-  font-weight: 600;
-  margin-bottom: 18px;
-}
-
-.input-wrapper {
-  width: 100%;
-  margin-bottom: 0.75rem;
-}
-
-.error-message {
-  color: #FF4F12;
-  font-size: 0.75rem;
-  margin-bottom: 0.25rem;
-  min-height: 1.25rem;
-}
-
-.input-field {
-  width: 100%;
-}
-
-.checkboxes-row {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-/* Стиль чекбоксов */
-.q-checkbox__label {
-  font-size: 0.875rem;
-  color: #7700FF;
-}
-
-.buttons-row {
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 1rem;
-}
-
-.btn-login,
-.btn-register {
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
-}
-
-.q-field--error .q-field__control {
-  border-color: #FF4F12 !important;
-}
-
-.q-field--with-bottom {
-  padding-bottom: 0 !important;
+.auth-card {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
 </style>

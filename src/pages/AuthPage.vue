@@ -1,73 +1,80 @@
 <template>
-  <div class="auth-container">
-    <div class="auth-content">
-      <div class="logo-wrapper">
-        <img
-          alt="Rostelecom logo"
-          src="~assets/rt-logo-3.svg"
-          class="logo"
-        />
-      </div>
-
-      <div class="form-wrapper">
-        <div class="welcome-title">Добро пожаловать!</div>
-
-        <!-- Поле Логин -->
-        <div class="input-wrapper">
-          <div v-if="loginTouched && loginError" class="error-message">{{ loginError }}</div>
-          <q-input
-            v-model="login"
-            outlined
-            placeholder="Логин"
-            dense
-            :error="!!(loginTouched && loginError)"
-            @focus="loginTouched = true"
-            class="input-field"
+  <q-page class="flex flex-center">
+    <q-card flat class="auth-card q-pa-lg" style="width: 100%; max-width: 630px;">
+      <q-card-section horizontal class="q-gutter-x-lg">
+        <!-- Логотип -->
+        <div class="col-auto flex items-center">
+          <img
+            alt="Rostelecom logo"
+            src="~assets/rt-logo-3.svg"
+            style="width: 200px; height: 200px;"
           />
         </div>
 
-        <!-- Поле Пароль -->
-        <div class="input-wrapper">
-          <div v-if="passwordTouched && passwordError" class="error-message">{{ passwordError }}</div>
+        <!-- Форма -->
+        <q-card-section class="col q-pt-none">
+          <div class="text-h5 q-mb-md">Добро пожаловать!</div>
+
+          <!-- Поле Логин -->
+          <q-input
+            v-model="login"
+            outlined
+            dense
+            label="Логин"
+            :error="!!(loginTouched && loginError)"
+            :error-message="loginTouched ? loginError : ''"
+            @focus="loginTouched = true"
+            class="q-mb-md"
+          />
+
+          <!-- Поле Пароль -->
           <q-input
             v-model="password"
             type="password"
             outlined
-            placeholder="Пароль"
             dense
+            label="Пароль"
             :error="!!(passwordTouched && passwordError)"
+            :error-message="passwordTouched ? passwordError : ''"
             @focus="passwordTouched = true"
-            class="input-field"
+            class="q-mb-md"
           />
-        </div>
 
-        <!-- Кнопка войти -->
-        <div class="buttons-row">
-          <q-btn
-            unelevated
-            @click="handleLogin"
-            style="background: #7700FF; color: white;"
-            class="btn-login"
-          >
-            Войти <q-icon name="chevron_right" class="q-ml-xs" />
-          </q-btn>
-          <!-- Кнопка Регистрация -->
-          <q-btn
-            outline
-            style="border-color: #7700FF; color: #7700FF;"
-            @click="handleRegister"
-            class="btn-register"
-          >
-            Регистрация
-          </q-btn>
-        </div>
-      </div>
-    </div>
-  </div>
+          <!-- Кнопки -->
+          <q-btn-group spread class="full-width">
+            <q-btn
+              unelevated
+              :style="{ backgroundColor: '#7700FF' }"
+              text-color="white"
+              @click="handleLogin"
+              class="q-px-lg"
+            >
+              Войти
+              <q-icon name="chevron_right" class="q-ml-xs" />
+            </q-btn>
+
+            <q-btn
+              outline
+              :style="{
+                borderColor: '#7700FF',
+                color: '#7700FF'
+              }"
+              :class="{ 'text-rt-color': true }"
+              @click="handleRegister"
+              class="q-px-lg"
+            >
+              Регистрация
+            </q-btn>
+          </q-btn-group>
+        </q-card-section>
+      </q-card-section>
+    </q-card>
+  </q-page>
 </template>
 
 <script setup>
 import { ref, computed } from 'vue'
+import { axios } from 'src/boot/axios'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
@@ -89,15 +96,23 @@ const passwordError = computed(() => {
   return null
 })
 
-const handleLogin = () => {
-  // При нажатии "Войти" помечаем поля как тронутые, чтобы показать ошибки
+const handleLogin = async () => {
   loginTouched.value = true
   passwordTouched.value = true
 
-  if (loginError.value || passwordError.value) {
-    return
+  if (loginError.value || passwordError.value) return
+
+  try {
+    await axios.get('/sanctum/csrf-cookie')
+    await axios.post('/login', {
+      login: login.value,
+      password: password.value
+    })
+    console.log('Успешный вход!')
+    await axios.get('/user')
+  } catch (error) {
+    console.error('Ошибка входа:', error.response?.data)
   }
-  console.log('Успешный вход!', { login: login.value, password: password.value })
 }
 
 const handleRegister = () => {
@@ -106,67 +121,7 @@ const handleRegister = () => {
 </script>
 
 <style scoped>
-.auth-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100%;
-  width: 630px;
-}
-
-.auth-content {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  width: 630px;
-  padding: 1.5rem;
-}
-
-.logo-wrapper { flex: 0 0 auto; }
-.logo { width: 200px; height: 200px; display: block; }
-
-.form-wrapper { flex: 1; }
-
-.welcome-title {
-  font-size: 28px;
-  font-weight: 600;
-  margin-bottom: 18px;
-}
-
-.input-wrapper {
-  width: 100%;
-}
-
-.error-message {
-  color: #FF4F12;
-  font-size: 0.75rem;
-}
-
-.input-field {
-  width: 100%;
-}
-
-.buttons-row {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.btn-login,
-.btn-register {
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
-}
-
-.q-field--error .q-field__control {
-  border-color: #FF4F12 !important;
-  padding: 0px;
-}
-
-.q-field--with-bottom {
-  padding-bottom: 15px !important;
-}
-
-.q-field--error.q-field--with-bottom {
-  padding-bottom: 15px !important;
+.auth-card {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
 </style>
