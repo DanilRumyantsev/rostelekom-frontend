@@ -27,8 +27,7 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      // Разлогиниваемся и перенаправляем
-      window.location.href = '/'
+      console.log('401')
     }
     return Promise.reject(error)
   },

@@ -78,7 +78,7 @@ const handleUsers = () => {
 }
 
 const handleExit = () => {
-    router.push('/main')
+    router.push('/home')
 }
 
 </script>
