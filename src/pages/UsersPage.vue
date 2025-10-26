@@ -31,7 +31,7 @@
             class="btn-exit"
             style="border-color: #7700FF; color: #7700FF; margin-bottom:5px; font-weight: 500;"
         >
-            Выход
+            На главную
         </q-btn>
     </aside>
 
@@ -39,25 +39,57 @@
     <main class="main-content">
         <!-- <Шапка /> -->
         <HeaderBar />
-      <!-- Верхняя панель: роли -->
-      <section class="roles-panel">
-        <div class="role-card">
-          <span>Администратор</span>
-          <button class="edit-btn">✏️</button>
+      <!-- Шапка с ролями -->
+      <section class="roles-header">
+        <q-btn
+          v-for="role in roles"
+          :key="role.id"
+          unelevated
+          @click="selectRole(role)"
+          :class="{ 'active-role': selectedRole === role }"
+          :style="{
+            'border-color': selectedRole === role ? '#FF6B00' : '#e5e7eb',
+            'color': selectedRole === role ? '#FF6B00' : '#333',
+            'background': selectedRole === role ? '#FFF4E6' : 'white'
+          }"
+          class="role-btn"
+        >
+          {{ role.name }}
+        </q-btn>
+
+        <q-btn
+          outline
+          @click="createNewRole"
+          style="border-color: #7700FF; color: #7700FF;"
+          class="create-role-btn"
+        >
+          Создать новую роль
+        </q-btn>
+      </section>
+
+      <!-- Чекбоксы прав -->
+      <section class="permissions-section">
+        <div class="permission-row">
+          <q-checkbox v-model="permissions.manageAnalytics" label="Управлять аналитикой" />
+          <q-checkbox v-model="permissions.adminPanelAccess" label="Доступ к панели администратора" />
+          <q-checkbox v-model="permissions.dictionariesAccess" label="Доступ к справочникам" />
         </div>
-        <div class="role-card">
-          <span>Аналитик</span>
-          <button class="edit-btn">✏️</button>
-        </div>
-        <div class="role-card">
-          <span>Пользователь</span>
-          <button class="edit-btn">✏️</button>
-        </div>
-        <div class="role-card create-role">
-          <span>Создать новую роль</span>
-          <button class="edit-btn">✏️</button>
+        <div class="permission-row">
+          <q-checkbox v-model="permissions.issueRoles" label="Выдавать роли" />
+          <q-checkbox v-model="permissions.createRoles" label="Создавать роли" />
+          <q-checkbox v-model="permissions.deleteUsers" label="Удалять пользователей" />
         </div>
       </section>
+
+      <!-- Кнопка сохранить -->
+      <q-btn
+        unelevated
+        @click="savePermissions"
+        style="background: #7700FF; color: white; margin-top: 20px;"
+        class="save-btn"
+      >
+        Сохранить
+      </q-btn>
 
       <!-- История -->
         <section class="bottom-section">
@@ -70,11 +102,48 @@
 
 <script setup>
 import { useRouter } from 'vue-router'
-
-const router = useRouter()
+import { ref } from 'vue'
 
 import HeaderBar from 'src/components/HeaderBar.vue'
 import HistoryPanel from 'src/components/HistoryPanel.vue'
+
+// Список ролей
+const roles = ref([
+  { id: 1, name: 'Администратор' },
+  { id: 2, name: 'Аналитик' },
+  { id: 3, name: 'Пользователь' }
+])
+
+// Активная роль
+const selectedRole = ref(roles.value[0]) // по умолчанию — Администратор
+
+// Права для текущей роли (можно загружать с сервера)
+const permissions = ref({
+  manageAnalytics: true,
+  adminPanelAccess: false,
+  dictionariesAccess: true,
+  issueRoles: true,
+  createRoles: false,
+  deleteUsers: false
+})
+
+// Методы
+const selectRole = (role) => {
+  selectedRole.value = role
+  // Здесь можно загрузить права для выбранной роли с API
+  console.log('Выбрана роль:', role.name)
+}
+
+const createNewRole = () => {
+  alert('Функция "Создать новую роль" пока не реализована')
+}
+
+const savePermissions = () => {
+  console.log('Права для', selectedRole.value.name, ':', permissions.value)
+  alert(`Права для роли "${selectedRole.value.name}" сохранены`)
+}
+
+const router = useRouter()
 
 const handleDirectories = () => {
   router.push('/adminPanel')
@@ -138,163 +207,53 @@ const handleExit = () => {
   background-color: #f9fafb;
 }
 
-.roles-panel {
+.q-btn {
+  margin: 5.5px;
+}
+
+.roles-header {
   display: flex;
   gap: 16px;
   margin-bottom: 20px;
   flex-wrap: wrap;
 }
 
-.role-card {
-  background: white;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
+.role-btn {
+  min-width: 180px;
   padding: 12px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.role-btn.active-role {
+  border-color: #FF6B00 !important;
+  color: #FF6B00 !important;
+  background: #FFF4E6 !important;
+}
+
+.create-role-btn {
   min-width: 200px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-  transition: transform 0.2s;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.2s;
 }
 
-.role-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-}
-
-.role-card.create-role {
-  background: #f3f4f6;
-  border-color: #d1d5db;
-  color: #333;
-}
-
-.role-card.create-role:hover {
-  background: #e5e7eb;
-}
-
-.edit-btn {
-  background: transparent;
-  border: none;
-  font-size: 16px;
-  cursor: pointer;
-  color: #999;
-  transition: color 0.2s;
-}
-
-.edit-btn:hover {
-  color: #6f42c1;
-}
-
-.chart-section {
+.permissions-section {
   margin-bottom: 20px;
 }
 
-.chart-container {
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-  padding: 20px;
-  position: relative;
-}
-
-.chart-header {
+.permission-row {
   display: flex;
-  justify-content: flex-start;
-  margin-bottom: 10px;
+  gap: 32px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
 }
 
-.legend {
-  display: flex;
-  gap: 16px;
-  font-size: 12px;
-  color: #666;
+.save-btn {
+  width: fit-content;
 }
 
-.legend .dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  margin-right: 4px;
-}
 
-.chart-placeholder {
-  height: 200px;
-  position: relative;
-  background: #f8f9fa;
-  border-radius: 6px;
-  overflow: hidden;
-}
-
-.chart-placeholder svg {
-  max-width: 100%;
-  max-height: 100%;
-}
-
-.bottom-section {
-  display: flex;
-  gap: 20px;
-  height: calc(100vh - 500px);
-}
-
-.history-panel {
-  flex: 1;
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.history-panel h3 {
-  margin-top: 0;
-  margin-bottom: 15px;
-  color: #333;
-  font-size: 16px;
-}
-
-.history-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  overflow-y: auto;
-  max-height: 100%;
-}
-
-.history-list li {
-  padding: 10px 12px;
-  border-bottom: 1px solid #f3f4f6;
-  font-size: 14px;
-  color: #333;
-  word-break: break-word;
-}
-
-.history-list li:last-child {
-  border-bottom: none;
-}
-
-.chart-panel {
-  flex: 1;
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.chart-panel h3 {
-  margin-top: 0;
-  margin-bottom: 15px;
-  color: #333;
-  font-size: 16px;
-}
-
-.chart-panel .chart-placeholder {
-  flex: 1;
-}
 </style>

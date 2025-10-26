@@ -31,12 +31,14 @@
             class="btn-exit"
             style="border-color: #7700FF; color: #7700FF; margin-bottom:5px; font-weight: 500;"
         >
-            Выход
+            На главную
         </q-btn>
     </aside>
 
     <!-- Основное содержимое -->
     <main class="main-content">
+      <!-- <Шапка /> -->
+        <HeaderBar />
       <!-- Заголовок справочника -->
       <section class="directory-header">
         <h2>4 <span>Справочник услуг</span></h2>
@@ -130,6 +132,12 @@
 </template>
 
 <script setup>
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
+
+import HeaderBar from 'src/components/HeaderBar.vue'
+
 import { ref } from 'vue'
 import { QInput, QIcon, QBtn } from 'quasar'
 
@@ -176,75 +184,45 @@ const closeForm = () => {
   isEditing.value = false
   editingService.value = null
 }
+
+const handleUsers = () => {
+  router.push('/users')
+}
+
+const handleExit = () => {
+    router.push('/main')
+}
+
+
 </script>
 
 <style scoped>
 .services-directory {
   display: flex;
+  width: 100%;
   height: 100vh;
   background-color: #fff;
 }
 
+/* sidebar */
 .sidebar {
-  width: 240px;
+  width: 274px;
   background: #fff;
   border-right: 1px solid #e5e7eb;
   display: flex;
   flex-direction: column;
-  padding: 20px 0;
+  padding: 20px 10px;
   height: 100vh;
 }
 
 .logo {
-  display: flex;
-  align-items: center;
-  padding: 0 20px 20px;
-  font-weight: bold;
-  font-size: 18px;
-  color: #333;
-}
-
-.logo img {
-  margin-right: 8px;
+    margin: 23px;
 }
 
 .menu ul {
   list-style: none;
   padding: 0 20px;
   margin: 0;
-}
-
-.menu li a {
-  display: flex;
-  align-items: center;
-  padding: 12px 16px;
-  border-radius: 8px;
-  color: #666;
-  text-decoration: none;
-  margin-bottom: 8px;
-  transition: all 0.2s;
-}
-
-.menu li a:hover,
-.menu li a.active {
-  background: #6f42c1;
-  color: white;
-}
-
-.menu li a span {
-  margin-right: 8px;
-}
-
-.logout-btn {
-  margin: 20px;
-  padding: 12px 16px;
-  border: 2px solid #6f42c1;
-  background: transparent;
-  color: #6f42c1;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 500;
-  transition: all 0.2s;
 }
 
 .logout-btn:hover {
@@ -255,6 +233,8 @@ const closeForm = () => {
 .logout-btn span {
   margin-right: 8px;
 }
+
+/*main*/
 
 .main-content {
   flex: 1;

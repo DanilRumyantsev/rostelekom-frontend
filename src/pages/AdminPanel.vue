@@ -30,7 +30,7 @@
             class="btn-exit"
             style="border-color: #7700FF; color: #7700FF; margin-bottom:5px; font-weight: 500;"
         >
-            Выход
+            На главную
         </q-btn>
     </aside>
 
@@ -40,7 +40,7 @@
         <HeaderBar />
       <!-- Блоки статистики -->
       <section class="stats-grid">
-        <StatCard v-for="stat in stats" :key="stat.label" :value="stat.value" :label="stat.label" />
+        <StatCard  />
       </section>
 
       <!-- История -->
@@ -53,7 +53,6 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
 
 import { useRouter } from 'vue-router'
 
@@ -62,16 +61,6 @@ const router = useRouter()
 import HeaderBar from 'src/components/HeaderBar.vue'
 import StatCard from 'src/components/StatCard.vue'
 import HistoryPanel from 'src/components/HistoryPanel.vue'
-
-// Данные для карточек статистики
-const stats = ref([
-  { value: 13, label: 'Справочник проектов' },
-  { value: 4, label: 'Справочник услуг' },
-  { value: 7, label: 'Справочник сегментов' },
-  { value: 11, label: 'Справочник этапов' },
-  { value: 5, label: 'Справочник платежей' },
-  { value: 3, label: 'Справочник статусов' }
-])
 
 const handleUsers = () => {
   router.push('/users')
