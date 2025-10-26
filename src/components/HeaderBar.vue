@@ -4,14 +4,35 @@
       
     </div>
     <div class="header-right">
-      <img src="~assets/notification.svg" alt="Уведомления" class="img"/>
-      <img src="~assets/profile-icon.svg" alt="Пользователь" />
-
+      
+    <div class="menu">
+      <q-btn> 
+        Настройки
+      </q-btn>
+      <q-btn
+      @click="handlePanel()"> 
+        Панель администратора
+      </q-btn>
+      <q-btn> 
+        Сменить пользователя
+      </q-btn>
+      <q-btn> 
+        Выйти
+      </q-btn>
+    </div>
+    
     </div>
   </header>
 </template>
 
 <script setup>
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
+
+const handlePanel = () => {
+    router.push('/adminPanel')
+}
 
 </script>
 
@@ -38,9 +59,8 @@
   transition: background 0.2s;
 }
 
-.img {
-  width: 32px;
-  height: 32px; 
-  margin: 5.5px;
+.q-btn {
+  margin-right: 10px;
 }
+
 </style>
