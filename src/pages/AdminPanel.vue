@@ -3,7 +3,7 @@
     <!-- Левое меню -->
     <aside class="sidebar">
         <div class="logo">
-        <img src="~assets/rt-mini.svg" alt="Ростелеком" />
+          <img src="~assets/rt-mini.svg" alt="Ростелеком" />
         </div>
 
         <q-btn
@@ -46,7 +46,7 @@
       <!-- История -->
       <section class="bottom-section">
         <HistoryPanel />
-        
+
       </section>
     </main>
   </div>
