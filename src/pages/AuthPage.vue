@@ -74,8 +74,10 @@
 
 <script setup>
 import { ref, computed } from 'vue'
-import { axios } from 'src/boot/axios'
 import { useRouter } from 'vue-router'
+import { useAuthStore } from 'src/stores/auth'
+
+const authStore = useAuthStore()
 
 const router = useRouter()
 
@@ -97,21 +99,25 @@ const passwordError = computed(() => {
 })
 
 const handleLogin = async () => {
+  console.log('🖱️ [UI] Клик по кнопке "Войти"')
   loginTouched.value = true
   passwordTouched.value = true
 
-  if (loginError.value || passwordError.value) return
+  if (loginError.value || passwordError.value) {
+    console.warn('⚠️ [UI] Валидация не пройдена:', { loginError: loginError.value, passwordError: passwordError.value })
+    return
+  }
 
-  try {
-    await axios.get('/sanctum/csrf-cookie')
-    await axios.post('/login', {
-      login: login.value,
-      password: password.value
-    })
-    console.log('Успешный вход!')
-    await axios.get('/user')
-  } catch (error) {
-    console.error('Ошибка входа:', error.response?.data)
+  console.log('📤 [UI] Отправляем логин/пароль:', { login: login.value, password: password.value })
+  const result = await authStore.login(login.value, password.value)
+
+  if (result.success) {
+    console.log('✅ [UI] Авторизация успешна. Перенаправляем на /home')
+    router.push('/home')
+  } else {
+    console.error('❌ [UI] Авторизация провалена:', result.message)
+    // Можно показать уведомление
+    // $q.notify({ color: 'negative', message: result.message })
   }
 }
 

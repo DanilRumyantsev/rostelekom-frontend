@@ -1,48 +1,38 @@
 const routes = [
   {
-    path: '/example',
+    path: '/home',
     component: () => import('layouts/MainLayout.vue'),
     children: [{ path: '', component: () => import('pages/IndexPage.vue') }],
   },
 
   {
     path: '/',
-    component: () => import('layouts/EmptyLayout.vue'), 
-    children: [
-      { path: '', component: () => import('pages/AuthPage.vue') }
-    ]
+    component: () => import('layouts/EmptyLayout.vue'),
+    children: [{ path: '', component: () => import('pages/AuthPage.vue') }],
   },
 
   {
     path: '/registration',
     component: () => import('layouts/EmptyLayout.vue'),
-    children: [
-      { path: '', component: () => import('pages/RegPage.vue') }
-    ]
+    children: [{ path: '', component: () => import('pages/RegPage.vue') }],
   },
 
   {
     path: '/main',
-    component: () => import('layouts/EmptyLayout.vue'), 
-    children: [
-      { path: '', component: () => import('pages/MainPage.vue') }
-    ]
+    component: () => import('layouts/EmptyLayout.vue'),
+    children: [{ path: '', component: () => import('pages/MainPage.vue') }],
   },
 
   {
     path: '/adminPanel',
-    component: () => import('layouts/EmptyLayout.vue'), 
-    children: [
-      { path: '', component: () => import('pages/AdminPanel.vue') }
-    ]
+    component: () => import('layouts/EmptyLayout.vue'),
+    children: [{ path: '', component: () => import('pages/AdminPanel.vue') }],
   },
 
   {
     path: '/users',
-    component: () => import('layouts/EmptyLayout.vue'), 
-    children: [
-      { path: '', component: () => import('pages/UsersPage.vue') }
-    ]
+    component: () => import('layouts/EmptyLayout.vue'),
+    children: [{ path: '', component: () => import('pages/UsersPage.vue') }],
   },
 
   // Always leave this as last one,
