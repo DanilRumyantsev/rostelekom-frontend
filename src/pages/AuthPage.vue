@@ -99,7 +99,6 @@ const passwordError = computed(() => {
 })
 
 const handleLogin = async () => {
-  console.log('🖱️ [UI] Клик по кнопке "Войти"')
   loginTouched.value = true
   passwordTouched.value = true
 
@@ -108,11 +107,9 @@ const handleLogin = async () => {
     return
   }
 
-  console.log('📤 [UI] Отправляем логин/пароль:', { login: login.value, password: password.value })
   const result = await authStore.login(login.value, password.value)
 
   if (result.success) {
-    console.log('✅ [UI] Авторизация успешна. Перенаправляем на /home')
     router.push('/home')
   } else {
     console.error('❌ [UI] Авторизация провалена:', result.message)

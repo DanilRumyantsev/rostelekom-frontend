@@ -128,9 +128,7 @@ const loadProjects = async () => {
 
 // Обработка клика по карточке проекта
 const handleProjectClick = (project) => {
-  // Например, переход на страницу деталей
   console.log('Открыть проект:', project.id)
-  // router.push(`/project/${project.id}`)
 }
 </script>
 

@@ -196,7 +196,6 @@ const handleRegister = async () => {
       password: password.value,
       password_confirmation: confirmPassword.value
     })
-    console.log('Регистрация успешна!')
     router.push('/')
   } catch (error) {
     console.error('Ошибка регистрации:', error.response?.data)

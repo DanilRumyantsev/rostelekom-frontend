@@ -94,7 +94,7 @@
       <!-- История -->
         <section class="bottom-section">
         <HistoryPanel />
-        
+
       </section>
     </main>
   </div>
@@ -150,7 +150,7 @@ const handleDirectories = () => {
 }
 
 const handleExit = () => {
-    router.push('/main')
+    router.push('/home')
 }
 </script>
 

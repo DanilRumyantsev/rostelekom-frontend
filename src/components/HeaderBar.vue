@@ -1,26 +1,26 @@
 <template>
   <header class="header">
     <div class="header-left">
-      
+
     </div>
     <div class="header-right">
-      
+
     <div class="menu">
-      <q-btn> 
+      <q-btn>
         Настройки
       </q-btn>
       <q-btn
-      @click="handlePanel()"> 
+      @click="handlePanel()">
         Панель администратора
       </q-btn>
-      <q-btn> 
+      <q-btn>
         Сменить пользователя
       </q-btn>
-      <q-btn> 
+      <q-btn>
         Выйти
       </q-btn>
     </div>
-    
+
     </div>
   </header>
 </template>
@@ -46,7 +46,7 @@ const handlePanel = () => {
   box-shadow: 0 2px 4px rgba(0,0,0,0.05);
   margin-bottom: 20px;
 }
- 
+
 .header-right {
   background: transparent;
   border: none;
