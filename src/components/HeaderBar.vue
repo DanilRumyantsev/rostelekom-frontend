@@ -9,7 +9,8 @@
       <q-btn> 
         Настройки
       </q-btn>
-      <q-btn> 
+      <q-btn
+      @click="handlePanel()"> 
         Панель администратора
       </q-btn>
       <q-btn> 
@@ -25,6 +26,13 @@
 </template>
 
 <script setup>
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
+
+const handlePanel = () => {
+    router.push('/adminPanel')
+}
 
 </script>
 
